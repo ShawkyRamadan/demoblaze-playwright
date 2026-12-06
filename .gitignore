@@ -1,4 +1,3 @@
-.env.*
 # Playwright
 node_modules/
 /test-results/
@@ -9,3 +8,22 @@ node_modules/
 /allure-report/
 /allure-results/
 /logs/ 
+
+
+# Dependencies
+node_modules/
+
+# Playwright test artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+/playwright/.auth/
+/allure-report/
+/allure-results/
+/logs/ 
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
