@@ -18,9 +18,9 @@ export class LoginComponent {
     constructor(page: Page) {
         this.page = page;
         this.nav = new NavBar(page);
-        this.usernameInput = page.getByRole('textbox', { name: 'Username' });
-        this.passwordInput = page.getByRole('textbox', { name: 'Password' });
-        this.loginButton = page.getByRole('button', { name: 'Login' });
+        this.usernameInput = page.locator('#loginusername');
+        this.passwordInput = page.locator('#loginpassword');
+        this.loginButton = page.getByRole('button', { name: 'Log in' });
         this.errorMessage = page.getByRole('button', { name: 'Close' });
     }
 
