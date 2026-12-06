@@ -10,7 +10,7 @@ export class ProductPage {
   private readonly addToCartButton: Locator;
 
   //variable for the page object
-  private readonly nav: NavBar;
+ readonly nav: NavBar;
   private readonly page: Page;
   
 
@@ -36,7 +36,7 @@ export class ProductPage {
    const dialogMessage = await handleDialog(this.page, async () => {
       await this.addToCartButton.click();
     });
-    expect(dialogMessage).toBe('Product added');
+    expect(dialogMessage).toBe('Product added.');
   }
 
   //assertion methods

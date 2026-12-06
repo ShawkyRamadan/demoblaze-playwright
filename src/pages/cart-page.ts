@@ -1,5 +1,6 @@
 import {expect, type Page ,type Locator} from '@playwright/test';
 import { NavBar } from './components/nav-bar';
+import { PlaceOrderComponent } from './components/place-order-component';
 
 export class CartPage {
 
@@ -12,7 +13,7 @@ export class CartPage {
   private readonly cartItemsRow: Locator;
 
   //variable for the page object
-  private readonly nav: NavBar;
+ readonly nav: NavBar;
   private readonly page: Page;
 
     //constructor
@@ -39,8 +40,9 @@ export class CartPage {
 
     //action methods
 
-    async asyncplaceOrder() {
+    async placeOrder() {
       await this.placeOrderButton.click();
+      return new PlaceOrderComponent(this.page);
     }
 
     async removeItem(productName: string) {

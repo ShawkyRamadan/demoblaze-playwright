@@ -15,6 +15,8 @@ export class PlaceOrderComponent {
     private readonly monthInput: Locator;
     private readonly yearInput: Locator;
     private readonly purchaseButton: Locator;
+        private readonly root: Locator;
+
 
     //Variables
     private readonly placeOrderData: placeOrderData;
@@ -25,13 +27,14 @@ export class PlaceOrderComponent {
     constructor(page: Page) {
         this.page = page;
         this.navBar = new NavBar(page);
-        this.nameInput = page.getByLabel('Name');
-        this.countryInput = page.getByLabel('Country');
-        this.cityInput = page.getByLabel('City');
-        this.creditCardInput = page.getByLabel('Credit card');
-        this.monthInput = page.getByLabel('Month');
-        this.yearInput = page.getByLabel('Year');
-        this.purchaseButton = page.getByRole('button', { name: 'Purchase' });
+        this.root = page.locator('#orderModal');
+        this.nameInput = this.root.getByLabel('Name');
+        this.countryInput = this.root.getByLabel('Country');
+        this.cityInput = this.root.getByLabel('City');
+        this.creditCardInput = this.root.getByLabel('Credit card');
+        this.monthInput = this.root.getByLabel('Month');
+        this.yearInput = this.root.getByLabel('Year');
+        this.purchaseButton = this.root.getByRole('button', { name: 'Purchase' });
     }
 
     // Action Methods

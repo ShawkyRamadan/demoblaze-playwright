@@ -9,7 +9,7 @@ private readonly productTitle: Locator;
 private readonly productPrice: Locator;
 
 //variable for the page object
-private readonly nav: NavBar;
+ readonly nav: NavBar;
 private readonly page: Page;
 
 
@@ -36,7 +36,7 @@ productCardLocator(productName: string): Locator {
 
 // clicck on product card by product name
 async clickOnProductCard(productName: string) {
-  await this.productCardLocator(productName).click();
+  await this.productCardLocator(productName).getByRole('link', { name: productName }).click();
 }
 
 //assertion methods

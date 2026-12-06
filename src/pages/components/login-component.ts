@@ -15,9 +15,9 @@ export class LoginComponent {
     private readonly nav: NavBar;
 
     //Constructor
-    constructor(page: Page, nav: NavBar) {
+    constructor(page: Page) {
         this.page = page;
-        this.nav = nav;
+        this.nav = new NavBar(page);
         this.usernameInput = page.getByRole('textbox', { name: 'Username' });
         this.passwordInput = page.getByRole('textbox', { name: 'Password' });
         this.loginButton = page.getByRole('button', { name: 'Login' });

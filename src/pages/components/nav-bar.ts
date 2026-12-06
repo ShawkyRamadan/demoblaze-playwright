@@ -1,4 +1,6 @@
 import {expect, type Page ,type Locator} from '@playwright/test';
+import { SignUpComponent } from './sign-up-componen';
+import { LoginComponent } from './login-component';
 
 export class NavBar {
     // Locators
@@ -18,13 +20,14 @@ export class NavBar {
         this.logoutLink = page.getByRole('link', { name: 'Log out' });
         this.signupLink = page.getByRole('link', { name: 'Sign up' });
         this.cartLink = page.getByRole('link', { name: 'Cart' });
-        this.welcomeMessage = page.getByRole('link', { name: /Welcome,.*/ });
+        this.welcomeMessage = page.getByRole('link', { name: /Welcome .*/ });
     }
 
     //Action Methods
 
     async clickLoginLink() {
         await this.loginLink.click();
+        return new LoginComponent(this.page);
     }
 
     async clickLogoutLink() {
@@ -33,16 +36,17 @@ export class NavBar {
 
     async clickSignupLink() {
         await this.signupLink.click();
+        return new SignUpComponent(this.page);
     }
 
     async clickCartLink() {
-        await this.cartLink.click();
+        await this.cartLink.first().click();
     }
 
     // Assertion Methods
     
     async verifyUserLoggedIn(username: string) {
-        await expect(this.welcomeMessage).toHaveText(`Welcome, ${username}`);
+        await expect(this.welcomeMessage).toHaveText(`Welcome ${username}`);
     }
 
     async verifyUserLoggedOut() {

@@ -23,9 +23,12 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: env.isCI ? 4 : 3,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [["list"], ["./src/reporters/allure-reporter.ts", {resultsDir: "./allure-results",suiteTitle:true}]],
+  reporter: [["list"], ["./src/reporter/allure-reporter.ts", {resultsDir: "./allure-results",suiteTitle:true}]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   timeout: 60 * 1000,
+  /* Global setup function for clear allure results */
+    globalSetup: './src/reporter/clear-allure-results.ts',
+
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
      baseURL: env.baseUrl,

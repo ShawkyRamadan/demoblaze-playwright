@@ -1,0 +1,6 @@
+[2026-12-06 17:39:27] [INFO] [api.endpoints.auth-api.authApi] Starting user registration for "automation_user_1796578767825"
+[2026-12-06 17:39:27] [DEBUG] [api.endpoints.auth-api.authApi] Sending POST request to "/signup"
+[2026-12-06 17:39:27] [INFO] [api.endpoints.auth-api.authApi] Starting user registration for "automation_user_1796578767889"
+[2026-12-06 17:39:27] [DEBUG] [api.endpoints.auth-api.authApi] Sending POST request to "/signup"
+[2026-12-06 17:39:28] [INFO] [api.endpoints.auth-api.authApi] Starting user registration for "automation_user_1796578768367"
+[2026-12-06 17:39:28] [DEBUG] [api.endpoints.auth-api.authApi] Sending POST request to "/signup"
