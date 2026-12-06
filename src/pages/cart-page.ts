@@ -16,10 +16,10 @@ export class CartPage {
   private readonly page: Page;
 
     //constructor
-    constructor(page: Page, nav: NavBar) {    
+    constructor(page: Page) {    
       this.page = page;
-      this.nav = nav;
- 
+      this.nav = new NavBar(page);
+
       this.removeItemButton = page.getByRole('button', { name: 'Remove' });
       this.emptyCartMessage = page.getByText('Your shopping cart is empty');
       this.totalPrice = page.getByRole('heading', { level: 3 });

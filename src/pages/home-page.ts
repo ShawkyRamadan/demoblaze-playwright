@@ -1,6 +1,6 @@
 import {expect, type Page ,type Locator} from '@playwright/test';
 import { NavBar } from './components/nav-bar';
-export class Home {
+export class HomePage {
 
 
 //locators for home page elements

@@ -15,9 +15,9 @@ export class ProductPage {
   
 
   //constructor
-  constructor(page: Page, nav: NavBar) {    
+  constructor(page: Page) {    
     this.page = page;
-    this.nav = nav;
+    this.nav = new NavBar(page);
     this.productTitle = page.getByRole('heading', { level: 2 });
     this.productPrice = page.getByRole('heading', { level: 3 });
     this.productDescription = page.locator('#more-information>p');
